@@ -2,6 +2,8 @@
 
 A keyboard layout built with HTML buttons and CSS pressed-key styling. The root page opens the original [keyboard layout](keyboard/index.html).
 
+[Open the live demo on Vercel](https://adityagit-keyboard-layout.vercel.app)
+
 ## Local preview
 
 From the repository root, run the following command, then open [localhost on port 8000](http://localhost:8000/).
