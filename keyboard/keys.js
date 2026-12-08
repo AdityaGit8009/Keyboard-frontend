@@ -1,8 +1,16 @@
 const keyboard = document.querySelector(".keyboard-viewport");
 const keys = new Map(Array.from(keyboard.querySelectorAll("[data-code]"), (key) => [key.dataset.code, key]));
+const output = document.getElementById("last-key");
+
+function showKeyName(key) {
+  output.textContent = key.getAttribute("aria-label") || key.textContent.trim();
+}
 
 keyboard.addEventListener("keydown", (event) => {
-  keys.get(event.code)?.classList.add("pressed");
+  const key = keys.get(event.code);
+  if (!key) return;
+  key.classList.add("pressed");
+  if (event.target === keyboard && !event.repeat) showKeyName(key);
 });
 keyboard.addEventListener("keyup", (event) => {
   keys.get(event.code)?.classList.remove("pressed");
@@ -16,8 +24,7 @@ keyboard.addEventListener("focusout", (event) => {
 });
 window.addEventListener("blur", clearPressedKeys);
 
-const output = document.getElementById("last-key");
 keyboard.addEventListener("click", (event) => {
   const key = event.target.closest("button[data-code]");
-  if (key) output.textContent = key.getAttribute("aria-label") || key.textContent.trim();
+  if (key) showKeyName(key);
 });
