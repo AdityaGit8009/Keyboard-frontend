@@ -10,7 +10,10 @@ keyboard.addEventListener("keydown", (event) => {
   const key = keys.get(event.code);
   if (!key) return;
   key.classList.add("pressed");
-  if (event.target === keyboard && !event.repeat) showKeyName(key);
+  if (event.target === keyboard) {
+    if (event.code === "Space") event.preventDefault();
+    if (!event.repeat) showKeyName(key);
+  }
 });
 keyboard.addEventListener("keyup", (event) => {
   keys.get(event.code)?.classList.remove("pressed");
